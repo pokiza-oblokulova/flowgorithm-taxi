@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="taxi"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-16 01:38:32 "/>
+        <attribute name="created" value="VXNlcjtERVNLVE9QLTVWU0RGOTA7MjAyNi0xMi0xNjsiMDE6MjU6MTkgIjsyNjU2"/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLTVWU0RGOTA7MjAyNi0xMi0xNjsiMDE6Mzg6MzIgIjsxOzI3NjM="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="km, hour, price" type="Integer" array="False" size=""/>
+            <input variable="km"/>
+            <input variable="hour"/>
+            <assign variable="price" expression="5000+km*2000"/>
+            <output expression="&quot;C&#1090;&#1086;&#1080;&#1084;&#1086;&#1089;&#1090;&#1100;:&quot; &amp; price" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
