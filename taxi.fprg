@@ -4,18 +4,48 @@
         <attribute name="name" value="taxi"/>
         <attribute name="authors" value="User"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-12-16 01:38:32 "/>
+        <attribute name="saved" value="2026-12-20 10:17:41 "/>
         <attribute name="created" value="VXNlcjtERVNLVE9QLTVWU0RGOTA7MjAyNi0xMi0xNjsiMDE6MjU6MTkgIjsyNjU2"/>
         <attribute name="edited" value="VXNlcjtERVNLVE9QLTVWU0RGOTA7MjAyNi0xMi0xNjsiMDE6Mzg6MzIgIjsxOzI3NjM="/>
+        <attribute name="edited" value="T2Jsb3F1bG92YS1Qb2tpemE7UEMtMDM7MjAyNi0xMi0yMDsiMTA6MTc6NDEgIjsxOzMzMTA="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
             <declare name="km, hour, price" type="Integer" array="False" size=""/>
+            <declare name="rate" type="Integer" array="False" size=""/>
             <input variable="km"/>
-            <input variable="hour"/>
-            <assign variable="price" expression="5000+km*2000"/>
-            <output expression="&quot;C&#1090;&#1086;&#1080;&#1084;&#1086;&#1089;&#1090;&#1100;:&quot; &amp; price" newline="True"/>
+            <if expression="km &lt; 0 or km &gt; 200">
+                <then>
+                    <output expression="&quot;&#1085;&#1077;&#1074;&#1077;&#1088;&#1085;&#1086;&#1077; &#1088;&#1072;&#1089;&#1089;&#1090;&#1086;&#1103;&#1085;&#1080;&#1077;&quot;" newline="True"/>
+                </then>
+                <else>
+                    <input variable="hour"/>
+                    <if expression="hour &lt;0 or hour &gt; 23">
+                        <then>
+                            <output expression="&quot;&#1085;&#1077;&#1074;&#1077;&#1088;&#1085;&#1099;&#1081; &#1095;&#1072;&#1089;&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="(hour&gt;=22 or hour &lt;6)">
+                                <then>
+                                    <assign variable="rate" expression="2500"/>
+                                </then>
+                                <else>
+                                    <assign variable="rate" expression="2000"/>
+                                </else>
+                            </if>
+                            <assign variable="price" expression="5000+km*rate"/>
+                            <if expression="price&lt;10000">
+                                <then>
+                                    <assign variable="price" expression="10000"/>
+                                </then>
+                                <else/>
+                            </if>
+                            <output expression="&quot;C&#1090;&#1086;&#1080;&#1084;&#1086;&#1089;&#1090;&#1100;:&quot; &amp; price" newline="True"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
         </body>
     </function>
 </flowgorithm>
